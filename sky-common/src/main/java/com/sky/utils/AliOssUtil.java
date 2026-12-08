@@ -7,6 +7,9 @@ import com.aliyun.oss.OSSException;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.extern.slf4j.Slf4j;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
 import java.io.ByteArrayInputStream;
 
 @Data
@@ -19,6 +22,10 @@ public class AliOssUtil {
     private String accessKeySecret;
     private String bucketName;
 
+    //编译lombok生效bug 找不到log
+    private static final Logger log = LoggerFactory.getLogger(AliOssUtil.class);
+
+
     /**
      * 文件上传
      *
@@ -27,6 +34,7 @@ public class AliOssUtil {
      * @return
      */
     public String upload(byte[] bytes, String objectName) {
+
 
         // 创建OSSClient实例。
         OSS ossClient = new OSSClientBuilder().build(endpoint, accessKeyId, accessKeySecret);
@@ -62,7 +70,6 @@ public class AliOssUtil {
                 .append(objectName);
 
         log.info("文件上传到:{}", stringBuilder.toString());
-
         return stringBuilder.toString();
     }
 }
