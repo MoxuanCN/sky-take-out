@@ -103,6 +103,19 @@ public class EmployeeController {
         return Result.success(pageResult);
     }
 
+    /**
+     * 启动禁用员工账号
+     * @param status
+     * @param id
+     * @return
+     */
+    @ApiOperation("启动禁用员工账号")
+    @PostMapping("/status/{status}")
+    public Result status(@PathVariable Integer status, @RequestParam Long id) {
+        log.info("启动禁用员工账号：{}, {}", status, id);
+        employeeService.startOrStop(status, id);
+        return Result.success();
+    }
 
 
 }

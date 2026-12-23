@@ -34,4 +34,10 @@ public interface EmployeeMapper {
      * @return
      */
     Page<Employee> pageQuery(EmployeePageQueryDTO employeePageQueryDTO);
+
+    /**
+     * 动态修改语句
+     * @param employee 员工对象，包含需要修改的属性
+     */
+    void update(Employee employee);
 }
