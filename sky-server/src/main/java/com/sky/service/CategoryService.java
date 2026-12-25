@@ -7,6 +7,9 @@ import com.sky.result.PageResult;
 
 import java.util.List;
 
+/**
+ * 分类Service层
+ */
 
 public interface CategoryService {
 

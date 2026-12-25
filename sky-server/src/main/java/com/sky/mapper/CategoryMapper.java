@@ -9,6 +9,9 @@ import org.apache.ibatis.annotations.Mapper;
 
 import java.util.List;
 
+/**
+ * 分类Mapper
+ */
 @Mapper
 public interface CategoryMapper {
     /**
