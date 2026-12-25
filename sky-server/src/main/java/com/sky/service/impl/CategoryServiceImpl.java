@@ -56,4 +56,24 @@ public class CategoryServiceImpl implements CategoryService {
         long total = page.getTotal();
         return new PageResult(total, page.getResult());
     }
+
+    /**
+     * 启用、禁用分类
+     * @param status
+     * @param id
+     */
+    @Override
+    public void startOrStop(Integer status, Long id) {
+        //使用通用update语句
+        //进行输入封装
+        Category category = new Category();
+        //设置需要修改的内容
+        category.setId(id);
+        category.setStatus(status);
+        category.setUpdateTime(LocalDateTime.now());
+        category.setUpdateUser(BaseContext.getCurrentId());
+
+        categoryMapper.update(category);
+
+    }
 }

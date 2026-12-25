@@ -42,4 +42,17 @@ public class CategoryController {
         return Result.success(pageResult);
     }
 
+    /**
+     * 启用、禁用分类
+     * @param id
+     * @return
+     */
+    @ApiOperation("启用、禁用分类")
+    @PostMapping("/status/{status}")
+    public Result status(@PathVariable Integer status, @RequestParam Long id) {
+        log.info("启用、禁用分类：{}, {}", status, id);
+        categoryService.startOrStop(status, id);
+        return Result.success();
+    }
+
 }

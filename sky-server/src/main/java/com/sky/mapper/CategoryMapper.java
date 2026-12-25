@@ -22,4 +22,10 @@ public interface CategoryMapper {
      * @return
      */
     Page<Category> pageQuery(CategoryPageQueryDTO categoryPageQueryDTO);
+
+    /**
+     * 通用更新操作
+     * @param category
+     */
+    void update(Category category);
 }
