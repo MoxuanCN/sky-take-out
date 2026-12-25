@@ -111,4 +111,21 @@ public class CategoryServiceImpl implements CategoryService {
         categoryMapper.deleteById(id);
 
     }
+
+    /**
+     * 修改分类
+     * @param categoryDTO
+     */
+    @Override
+    public void update(CategoryDTO categoryDTO) {
+        //使用通用update语句
+        //进行输入封装
+        Category category = new Category();
+        //设置需要修改的内容
+        BeanUtils.copyProperties(categoryDTO, category);
+        category.setUpdateTime(LocalDateTime.now());
+        category.setUpdateUser(BaseContext.getCurrentId());
+
+        categoryMapper.update(category);
+    }
 }
