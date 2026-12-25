@@ -3,6 +3,9 @@ package com.sky.mapper;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Select;
 
+/**
+ * 菜品Mapper
+ */
 @Mapper
 public interface DishMapper {
 
