@@ -96,4 +96,20 @@ public class DishServiceImpl implements DishService {
         //删除关联的口味
         dishFlavorMapper.deleteBatchByDishIds(ids);
     }
+
+    /**
+     * 根据id查询菜品、分类及口味数据
+     * @param id
+     * @return
+     */
+    @Override
+    public DishVO getByIdWithFlavor(Long id) {
+        //根据id多表查询菜品及其分类名
+        DishVO dishVO = dishMapper.getByIdWithCategoryName(id);
+        //根绝菜品id查询口味列表
+        List<DishFlavor> flavors = dishFlavorMapper.getByDishId(id);
+
+        dishVO.setFlavors(flavors);
+        return dishVO;
+    }
 }

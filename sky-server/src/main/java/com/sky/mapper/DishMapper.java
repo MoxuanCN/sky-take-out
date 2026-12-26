@@ -52,4 +52,14 @@ public interface DishMapper {
      * @param ids
      */
     void deleteBatchByIds(List<Long> ids);
+
+    /**
+     * 根据id查询菜品及分类名
+     * @param id
+     * @return
+     */
+    @Select("select d.id, d.name, d.category_id, d.price, d.image, d.description, d.status, d.update_time, c.name category_name " +
+            "from dish d left join category c on d.category_id = c.id " +
+            "where d.id = #{id}")
+    DishVO getByIdWithCategoryName(Long id);
 }
