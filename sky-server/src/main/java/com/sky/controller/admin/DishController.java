@@ -83,4 +83,18 @@ public class DishController {
         dishService.updateWithFlavor(dishDTO);
         return Result.success();
     }
+
+    /**
+     * 菜品的起售、停售
+     * @param status 菜品状态 1:起售 0:停售
+     * @param id 菜品id
+     * @return
+     */
+    @ApiOperation("菜品的起售、停售")
+    @PostMapping("/status/{status}")
+    public Result updateStatus(@PathVariable Integer status, @RequestParam Long id) {
+        log.info("菜品的起售、停售：id:{}, 状态:{}", id, status);
+        dishService.updateStatus(status, id);
+        return Result.success();
+    }
 }
