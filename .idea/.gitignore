@@ -4,3 +4,4 @@
 *.Class
 *Test.java
 **/test/
+application-local.yml

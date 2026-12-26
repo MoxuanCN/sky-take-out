@@ -4,5 +4,12 @@ sky:
     host: localhost
     port: 3306
     database: sky_take_out
-    username: root
-    password: 123456789
+    username: your_username
+    password: your_password
+  alioss:
+    endpoint: your_endpoint
+    access-key-id: your_access_key_id
+    access-key-secret: your_access_key_secret
+    bucket-name: your_bucket_name
+
+
