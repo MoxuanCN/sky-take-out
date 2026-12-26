@@ -9,6 +9,8 @@ import com.sky.vo.DishVO;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Select;
 
+import java.util.List;
+
 /**
  * 菜品Mapper
  */
@@ -37,4 +39,17 @@ public interface DishMapper {
      * @return
      */
     Page<DishVO> pageQuery(DishPageQueryDTO dishPageQueryDTO);
+
+    /**
+     * 根据id列表批量查询菜品
+     * @param ids
+     * @return
+     */
+    List<Dish> getBatchByIds(List<Long> ids);
+
+    /**
+     * 根据id列表批量删除菜品
+     * @param ids
+     */
+    void deleteBatchByIds(List<Long> ids);
 }

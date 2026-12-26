@@ -16,4 +16,10 @@ public interface DishFlavorMapper {
      * @param flavors
      */
     void insertBatch(List<DishFlavor> flavors);
+
+    /**
+     * 根据菜品id列表批量删除口味
+     * @param dishIds
+     */
+    void deleteBatchByDishIds(List<Long> dishIds);
 }
