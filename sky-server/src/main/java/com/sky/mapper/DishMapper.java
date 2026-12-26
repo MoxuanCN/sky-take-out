@@ -62,4 +62,11 @@ public interface DishMapper {
             "from dish d left join category c on d.category_id = c.id " +
             "where d.id = #{id}")
     DishVO getByIdWithCategoryName(Long id);
+
+    /**
+     * 修改菜品（动态更新）
+     * @param dish
+     */
+    @AutoFill(OperationType.UPDATE)
+    void update(Dish dish);
 }

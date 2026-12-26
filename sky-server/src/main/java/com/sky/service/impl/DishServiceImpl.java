@@ -21,6 +21,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import javax.swing.*;
+import java.time.LocalDateTime;
 import java.util.List;
 
 @Service
@@ -111,5 +112,29 @@ public class DishServiceImpl implements DishService {
 
         dishVO.setFlavors(flavors);
         return dishVO;
+    }
+
+    /**
+     * 修改菜品
+     * @param dishDTO
+     */
+    @Transactional
+    @Override
+    public void updateWithFlavor(DishDTO dishDTO) {
+        //修改菜品信息
+        Dish dish = new Dish();
+        BeanUtils.copyProperties(dishDTO, dish);
+        dishMapper.update(dish);
+        //删除菜品原有口味
+        dishFlavorMapper.deleteByDishId(dishDTO.getId());
+        //新增口味
+        List<DishFlavor> flavors = dishDTO.getFlavors();
+        Long dishId = dishDTO.getId();
+        if (flavors != null && flavors.size() > 0){
+            flavors.forEach(dishFlavor -> {
+                dishFlavor.setDishId(dishId);
+            });
+            dishFlavorMapper.insertBatch(flavors);
+        }
     }
 }
