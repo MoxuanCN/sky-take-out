@@ -5,6 +5,7 @@ import com.sky.dto.SetmealPageQueryDTO;
 import com.sky.result.PageResult;
 import com.sky.result.Result;
 import com.sky.service.SetmealService;
+import com.sky.vo.SetmealVO;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import lombok.extern.slf4j.Slf4j;
@@ -58,5 +59,18 @@ public class SetmealController {
         log.info("套餐状态：{}, {}", id, status);
         setmealService.updateStatus(status, id);
         return Result.success();
+    }
+
+    /**
+     * 修改回显-根据id查询套餐及菜品
+     * @param id
+     * @return
+     */
+    @ApiOperation("套餐回显")
+    @GetMapping("/{id}")
+    public Result<SetmealVO> get(@PathVariable Long id) {
+        log.info("根据id查询套餐：{}", id);
+        SetmealVO setmealVO = setmealService.getByIdWithDishes(id);
+        return Result.success(setmealVO);
     }
 }

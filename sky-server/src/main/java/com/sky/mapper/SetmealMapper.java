@@ -45,4 +45,14 @@ public interface SetmealMapper {
      */
     @AutoFill(OperationType.UPDATE)
     void update(Setmeal setmeal);
+
+    /**
+     * 根据id查询套餐及分类名
+     * @param setmealId
+     * @return
+     */
+    @Select("select s.category_id, s.name, s.price, s.status, s.description, s.image, s.update_time, c.name as category_name " +
+            "from setmeal s left join category c on s.category_id = c.id " +
+            "where s.id = #{setmealId}")
+    Setmeal getByIdWithCategoryName(Long setmealId);
 }
