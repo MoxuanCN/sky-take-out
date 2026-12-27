@@ -4,9 +4,10 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="4c638d35-2f1a-442b-9998-c9dcc4937583" name="更改" comment="添加TODO">
+    <list default="true" id="4c638d35-2f1a-442b-9998-c9dcc4937583" name="更改" comment="新增：套餐回显（根据id查套餐、分类名及菜品关联）">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/sky-server/src/main/java/com/sky/controller/admin/SetmealController.java" beforeDir="false" afterPath="$PROJECT_DIR$/sky-server/src/main/java/com/sky/controller/admin/SetmealController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/sky-server/src/main/java/com/sky/mapper/SetmealDishMapper.java" beforeDir="false" afterPath="$PROJECT_DIR$/sky-server/src/main/java/com/sky/mapper/SetmealDishMapper.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/sky-server/src/main/java/com/sky/mapper/SetmealMapper.java" beforeDir="false" afterPath="$PROJECT_DIR$/sky-server/src/main/java/com/sky/mapper/SetmealMapper.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/sky-server/src/main/java/com/sky/service/SetmealService.java" beforeDir="false" afterPath="$PROJECT_DIR$/sky-server/src/main/java/com/sky/service/SetmealService.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/sky-server/src/main/java/com/sky/service/impl/SetmealServiceImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/sky-server/src/main/java/com/sky/service/impl/SetmealServiceImpl.java" afterDir="false" />
@@ -152,7 +153,7 @@
       <workItem from="1796616623292" duration="1050000" />
       <workItem from="1796618145875" duration="14804000" />
       <workItem from="1796720423522" duration="29218000" />
-      <workItem from="1797560375104" duration="75328000" />
+      <workItem from="1797560375104" duration="76708000" />
     </task>
     <task id="LOCAL-00001" summary="项目初始化">
       <option name="closed" value="true" />
@@ -410,7 +411,15 @@
       <option name="project" value="LOCAL" />
       <updated>1798344439066</updated>
     </task>
-    <option name="localTasksCounter" value="33" />
+    <task id="LOCAL-00033" summary="新增：套餐回显（根据id查套餐、分类名及菜品关联）">
+      <option name="closed" value="true" />
+      <created>1798354499361</created>
+      <option name="number" value="00033" />
+      <option name="presentableId" value="LOCAL-00033" />
+      <option name="project" value="LOCAL" />
+      <updated>1798354499361</updated>
+    </task>
+    <option name="localTasksCounter" value="34" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -428,7 +437,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="新增新增员工功能" />
     <MESSAGE value="新增：新增员工用户名重复异常处理" />
     <MESSAGE value="新增：新增员工功能，创建人与修改人id获取" />
     <MESSAGE value="新增：员工分页查询与日期类型格式化" />
@@ -453,7 +461,19 @@
     <MESSAGE value="新增：根据分类id查询菜品、新增套餐" />
     <MESSAGE value="修改：菜品停售自动停售相关套餐；&#10;新增：套餐起、停售（菜品停售无法起售）" />
     <MESSAGE value="添加TODO" />
-    <option name="LAST_COMMIT_MESSAGE" value="添加TODO" />
+    <MESSAGE value="新增：套餐回显（根据id查套餐、分类名及菜品关联）" />
+    <option name="LAST_COMMIT_MESSAGE" value="新增：套餐回显（根据id查套餐、分类名及菜品关联）" />
+  </component>
+  <component name="XDebuggerManager">
+    <breakpoint-manager>
+      <breakpoints>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/sky-server/src/main/java/com/sky/controller/admin/SetmealController.java</url>
+          <line>82</line>
+          <option name="timeStamp" value="7" />
+        </line-breakpoint>
+      </breakpoints>
+    </breakpoint-manager>
   </component>
   <component name="XSLT-Support.FileAssociations.UIState">
     <expand />

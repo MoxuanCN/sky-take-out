@@ -5,6 +5,7 @@ import com.sky.annotation.AutoFill;
 import com.sky.dto.SetmealPageQueryDTO;
 import com.sky.entity.Setmeal;
 import com.sky.enumeration.OperationType;
+import com.sky.vo.SetmealVO;
 import org.apache.ibatis.annotations.Insert;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Options;
@@ -51,8 +52,8 @@ public interface SetmealMapper {
      * @param setmealId
      * @return
      */
-    @Select("select s.category_id, s.name, s.price, s.status, s.description, s.image, s.update_time, c.name as category_name " +
+    @Select("select s.id, s.category_id, s.name, s.price, s.status, s.description, s.image, s.update_time, c.name as category_name " +
             "from setmeal s left join category c on s.category_id = c.id " +
             "where s.id = #{setmealId}")
-    Setmeal getByIdWithCategoryName(Long setmealId);
+    SetmealVO getByIdWithCategoryName(Long setmealId);
 }

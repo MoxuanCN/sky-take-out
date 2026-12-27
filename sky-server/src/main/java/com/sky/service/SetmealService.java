@@ -35,4 +35,10 @@ public interface SetmealService {
      * @return
      */
     SetmealVO getByIdWithDishes(Long setmealId);
+
+    /**
+     * 修改套餐
+     * @param setmealDTO
+     */
+    void update(SetmealDTO setmealDTO);
 }
