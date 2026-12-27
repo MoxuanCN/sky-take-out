@@ -8,12 +8,14 @@ import com.sky.dto.DishDTO;
 import com.sky.dto.DishPageQueryDTO;
 import com.sky.entity.Dish;
 import com.sky.entity.DishFlavor;
+import com.sky.entity.SetmealDish;
 import com.sky.exception.DeletionNotAllowedException;
 import com.sky.mapper.DishFlavorMapper;
 import com.sky.mapper.DishMapper;
 import com.sky.mapper.SetmealDishMapper;
 import com.sky.result.PageResult;
 import com.sky.service.DishService;
+import com.sky.service.SetmealService;
 import com.sky.vo.DishVO;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -35,6 +37,9 @@ public class DishServiceImpl implements DishService {
 
     @Autowired
     private SetmealDishMapper setmealDishMapper;
+
+    @Autowired
+    private SetmealService setmealService;
 
     /**
      * 新增菜品
@@ -141,14 +146,23 @@ public class DishServiceImpl implements DishService {
     /**
      * 菜品的起售、停售
      * @param status
-     * @param id
+     * @param dishId
      */
+    @Transactional
     @Override
-    public void updateStatus(Integer status, Long id) {
-        //TODO 可能与后续的套餐关联有绑定操作
+    public void updateStatus(Integer status, Long dishId) {
+        //如果菜品停售，则绑定的套餐也停售
+        //套餐停售
+        List<Long> setmealIds = setmealDishMapper.getSetmealIdsByDishId(dishId);
+        if (setmealIds != null && setmealIds.size() > 0){
+            setmealIds.forEach(setmealid -> {
+                setmealService.updateStatus(StatusConstant.DISABLE, setmealid);
+            });
+        }
+        //菜品停售
         Dish dish = new Dish();
         dish.setStatus(status);
-        dish.setId(id);
+        dish.setId(dishId);
         dishMapper.update(dish);
     }
 

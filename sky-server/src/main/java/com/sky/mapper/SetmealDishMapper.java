@@ -12,6 +12,14 @@ import java.util.List;
 @Mapper
 public interface SetmealDishMapper {
 
+    /**
+     * 根据菜品id查询套餐id
+     * @param dishId
+     * @return
+     */
+    @Select("select setmeal_id from setmeal_dish where dish_id = #{dishId}")
+    List<Long> getSetmealIdsByDishId(Long dishId);
+
     /*
     * 根据菜品ids查找套餐ids
     * */
@@ -22,4 +30,21 @@ public interface SetmealDishMapper {
      * @param setmealDishes
      */
     void insertBatch(List<SetmealDish> setmealDishes);
+
+    /**
+     * 根据套餐id查询菜品关联表
+     * @param setmealId
+     * @return
+     */
+    @Select("select * from setmeal_dish where setmeal_id = #{setmealId}")
+    List<SetmealDish> getBySetmealId(Long setmealId);
+
+
+    /**
+     * 根据套餐id查询菜品id列表
+     * @param setmealId
+     * @return
+     */
+    @Select("select dish_id from setmeal_dish where setmeal_id = #{setmealId}")
+    List<Long> getDishIdsBySetmealId(Long setmealId);
 }
