@@ -134,6 +134,11 @@ public class SetmealServiceImpl implements SetmealService {
         //2.删除菜品关联信息
         setmealDishMapper.deleteBySetmealId(setmealDTO.getId());
         //3.更新菜品关联信息
-        setmealDishMapper.insertBatch(setmealDTO.getSetmealDishes());
+        List<SetmealDish> setmealDishes = setmealDTO.getSetmealDishes();
+        Long setmealId = setmealDTO.getId();
+        setmealDishes.forEach(setmealDish -> {
+            setmealDish.setSetmealId(setmealId);
+        });
+        setmealDishMapper.insertBatch(setmealDishes);
     }
 }
