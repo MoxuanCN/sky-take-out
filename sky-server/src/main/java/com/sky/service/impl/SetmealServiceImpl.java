@@ -17,6 +17,7 @@ import com.sky.result.PageResult;
 import com.sky.result.Result;
 import com.sky.service.SetmealService;
 import com.sky.vo.SetmealVO;
+import io.swagger.models.auth.In;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -140,5 +141,23 @@ public class SetmealServiceImpl implements SetmealService {
             setmealDish.setSetmealId(setmealId);
         });
         setmealDishMapper.insertBatch(setmealDishes);
+    }
+
+    /**
+     * 删除套餐
+     * @param ids
+     */
+    @Transactional
+    @Override
+    public void delete(List<Long> ids) {
+        //如果在售，无法删除
+        List<Integer> statusList = setmealMapper.getStatusByIds(ids);
+        if (statusList.contains(StatusConstant.ENABLE)) {
+            throw new DeletionNotAllowedException(MessageConstant.SETMEAL_ON_SALE);
+        }
+        //批量删除菜品关联
+        setmealDishMapper.deleteBySetmealIds(ids);
+        //批量删除套餐
+        setmealMapper.deleteBatchByIds(ids);
     }
 }

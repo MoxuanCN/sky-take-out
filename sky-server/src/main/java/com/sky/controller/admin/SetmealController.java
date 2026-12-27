@@ -12,6 +12,8 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 /**
  * 套餐管理
  */
@@ -82,6 +84,19 @@ public class SetmealController {
     public Result update(@RequestBody SetmealDTO setmealDTO) {
         log.info("修改套餐：{}", setmealDTO);
         setmealService.update(setmealDTO);
+        return Result.success();
+    }
+
+    /**
+     * 删除套餐
+      * @param ids
+     * @return
+     */
+    @ApiOperation("删除套餐")
+    @DeleteMapping
+    public Result delete(@RequestParam List<Long> ids) {
+        log.info("删除套餐：{}", ids);
+        setmealService.delete(ids);
         return Result.success();
     }
 }

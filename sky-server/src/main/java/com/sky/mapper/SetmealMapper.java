@@ -10,6 +10,9 @@ import org.apache.ibatis.annotations.Insert;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Options;
 import org.apache.ibatis.annotations.Select;
+
+import java.util.List;
+
 /**
  * 套餐Mapper
  */
@@ -56,4 +59,17 @@ public interface SetmealMapper {
             "from setmeal s left join category c on s.category_id = c.id " +
             "where s.id = #{setmealId}")
     SetmealVO getByIdWithCategoryName(Long setmealId);
+
+    /**
+     * 根据ids查询状态
+     * @param ids
+     * @return
+     */
+    List<Integer> getStatusByIds(List<Long> ids);
+
+    /**
+     * 根据ids批量删除套餐
+     * @param ids
+     */
+    void deleteBatchByIds(List<Long> ids);
 }
