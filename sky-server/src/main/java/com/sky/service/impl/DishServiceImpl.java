@@ -154,6 +154,7 @@ public class DishServiceImpl implements DishService {
         //如果菜品停售，则绑定的套餐也停售
         //套餐停售
         List<Long> setmealIds = setmealDishMapper.getSetmealIdsByDishId(dishId);
+        //TODO 最好改成批量修改
         if (setmealIds != null && setmealIds.size() > 0){
             setmealIds.forEach(setmealid -> {
                 setmealService.updateStatus(StatusConstant.DISABLE, setmealid);
